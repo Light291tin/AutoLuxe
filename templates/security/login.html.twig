@@ -1,0 +1,174 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion - AutoLuxe{% endblock %}
+
+{% block body %}
+
+<style>
+    /* --- CSS IDENTIQUE À LA PAGE REGISTER --- */
+    
+    /* 1. FOND D'ÉCRAN VOITURE */
+    body {
+        /* Même image pour la cohérence */
+        background: url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1920&auto=format&fit=crop') no-repeat center center fixed; 
+        background-size: cover;
+        font-family: 'Segoe UI', sans-serif;
+        height: 100vh;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* 2. FILTRE SOMBRE */
+    body::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: -1;
+    }
+
+    /* 3. LA CARTE EN VERRE */
+    .login-card {
+        background: rgba(255, 255, 255, 0.1); /* Transparence */
+        backdrop-filter: blur(10px); /* Flou */
+        padding: 40px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        width: 100%;
+        max-width: 400px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        color: white;
+    }
+
+    /* TITRE & LOGO */
+    .brand-logo {
+        text-align: center;
+        font-size: 2rem;
+        font-weight: bold;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+    .brand-logo span { color: #e74c3c; } /* Rouge sport */
+
+    .subtitle {
+        text-align: center;
+        color: #ccc;
+        margin-bottom: 30px;
+        font-size: 0.9rem;
+    }
+
+    /* CHAMPS DE SAISIE */
+    .form-group { margin-bottom: 20px; }
+
+    .form-control {
+        width: 100%;
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 8px;
+        color: white;
+        box-sizing: border-box;
+    }
+    .form-control:focus {
+        background: rgba(255, 255, 255, 0.2);
+        outline: none;
+        border-color: #e74c3c;
+    }
+    /* Placeholder couleur claire */
+    ::placeholder { color: #bbb; opacity: 1; }
+
+    /* BOUTON */
+    .btn-login {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(45deg, #e74c3c, #c0392b);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    .btn-login:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+    }
+
+    /* ALERTS ET LIENS */
+    .alert-danger {
+        background-color: rgba(231, 76, 60, 0.2);
+        border: 1px solid #e74c3c;
+        color: #ffcccc;
+        padding: 10px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.9rem;
+        color: #ddd;
+    }
+
+    .register-link {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 0.9rem;
+    }
+    .register-link a { color: #e74c3c; text-decoration: none; font-weight: bold; }
+</style>
+
+<div class="login-card">
+    <div class="brand-logo">Auto<span>Luxe</span></div>
+    <div class="subtitle">Accédez à votre garage</div>
+
+    <form method="post">
+        
+        {# Affichage des erreurs si le mot de passe est faux #}
+        {% if error %}
+            <div class="alert alert-danger">Identifiants incorrects</div>
+        {% endif %}
+
+        {# Si l'utilisateur est déjà connecté #}
+        {% if app.user %}
+            <div class="mb-3 text-center">
+                Vous êtes connecté en tant que {{ app.user.userIdentifier }}, <a href="{{ path('app_logout') }}" style="color:#e74c3c">Déconnexion</a>
+            </div>
+        {% endif %}
+
+        <div class="form-group">
+            <input type="email" value="{{ last_username }}" name="email" id="inputEmail" class="form-control" placeholder="Email professionnel" autocomplete="email" required autofocus>
+        </div>
+
+        <div class="form-group">
+            <input type="password" name="password" id="inputPassword" class="form-control" placeholder="Mot de passe" autocomplete="current-password" required>
+        </div>
+
+        <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+
+        <div class="form-group checkbox-group">
+            <input type="checkbox" name="_remember_me" id="_remember_me">
+            <label for="_remember_me">Rester connecté</label>
+        </div>
+
+        <button class="btn-login" type="submit">
+            Ouvrir mon garage
+        </button>
+
+        <div class="register-link">
+            Pas encore de véhicule ? <a href="{{ path('app_register') }}">Créer un compte</a>
+        </div>
+
+    </form>
+</div>
+
+{% endblock %}

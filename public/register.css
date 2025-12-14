@@ -1,0 +1,73 @@
+/* public/css/register.css */
+
+/* Fond de la page */
+body {
+    background-color: #f0f2f5;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Prend toute la hauteur de l'écran */
+    margin: 0;
+}
+
+/* La carte blanche centrée */
+.register-card {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+}
+
+/* Le titre */
+.register-card h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+/* Les champs de formulaire */
+.form-group {
+    margin-bottom: 20px;
+}
+
+/* Style des inputs (champs texte) */
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box; /* Important pour que le padding ne casse pas la largeur */
+}
+
+/* Le bouton */
+.btn-register {
+    width: 100%;
+    padding: 12px;
+    background-color: #0d6efd; /* Bleu joli */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-register:hover {
+    background-color: #0b5ed7; /* Bleu plus foncé au survol */
+}
+
+/* Lien de retour */
+.login-link {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 0.9em;
+}
+.login-link a {
+    color: #0d6efd;
+    text-decoration: none;
+}

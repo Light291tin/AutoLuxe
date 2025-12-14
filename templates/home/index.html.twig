@@ -1,0 +1,190 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Showroom - AutoLuxe{% endblock %}
+
+{% block body %}
+
+<style>
+    /* --- 1. DESIGN GÉNÉRAL --- */
+    body {
+        background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+        font-family: 'Segoe UI', sans-serif;
+        min-height: 100vh;
+        margin: 0;
+        color: white;
+    }
+
+    /* --- 2. BARRE DE NAVIGATION --- */
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(10px);
+        position: fixed;
+        width: 100%;
+        top: 0;
+        left: 0;
+        z-index: 100;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        box-sizing: border-box;
+    }
+
+    .nav-logo { font-size: 1.5rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; color: white; }
+    .nav-logo span { color: #e74c3c; }
+
+    .user-menu { display: flex; align-items: center; gap: 20px; font-size: 0.9rem; }
+
+    .btn-logout {
+        border: 1px solid #e74c3c;
+        padding: 8px 18px;
+        border-radius: 20px;
+        color: #e74c3c;
+        text-decoration: none;
+        transition: 0.3s;
+        font-weight: bold;
+    }
+    .btn-logout:hover { background: #e74c3c; color: white; }
+
+    /* --- 3. TITRE --- */
+    .hero-section { text-align: center; padding-top: 120px; padding-bottom: 40px; }
+    h1 { font-size: 3rem; font-weight: 300; margin: 0; letter-spacing: 1px; }
+    .subtitle { color: #888; font-size: 1.2rem; margin-top: 10px; }
+
+    /* --- 4. GRILLE --- */
+    .brand-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 25px;
+        padding-bottom: 50px;
+    }
+
+    /* --- 5. CARTES --- */
+    .brand-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        height: 180px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .brand-card:hover {
+        background: rgba(255, 255, 255, 0.15);
+        transform: translateY(-10px);
+        box-shadow: 0 10px 30px rgba(231, 76, 60, 0.3);
+        border-color: #e74c3c;
+    }
+
+    .brand-logo-img {
+        height: 80px;
+        width: auto;
+        object-fit: contain;
+        filter: brightness(0) invert(1); 
+        opacity: 0.8;
+        transition: 0.3s;
+        margin-bottom: 15px;
+    }
+    
+    .brand-logo-img.original-color {
+        filter: none !important;
+        opacity: 1;
+    }
+
+    .brand-card:hover .brand-logo-img {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+
+    .brand-name {
+        color: white;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 0.9rem;
+    }
+</style>
+
+<nav class="navbar">
+    <div class="nav-logo">Auto<span>Luxe</span></div>
+    {% if app.user %}
+        <div class="user-menu">
+            <span>Pilote : {{ app.user.userIdentifier }}</span>
+            <a href="{{ path('app_logout') }}" class="btn-logout">Quitter</a>
+        </div>
+    {% else %}
+        <div class="user-menu">
+            <a href="{{ path('app_login') }}" class="btn-logout">Connexion</a>
+        </div>
+    {% endif %}
+</nav>
+
+<div class="hero-section">
+    <h1>Votre Écurie</h1>
+    <div class="subtitle">Sélectionnez une marque de légende</div>
+</div>
+
+<div class="brand-container">
+    
+    <a href="{{ path('app_catalog', {'brand': 'porsche'}) }}" class="brand-card">
+        <img src="https://logos-world.net/wp-content/uploads/2021/04/Porsche-Logo.png" class="brand-logo-img original-color">
+        <span class="brand-name">Porsche</span>
+    </a>
+
+    <a href="{{ path('app_catalog', {'brand': 'ferrari'}) }}" class="brand-card">
+        <img src="https://logos-world.net/wp-content/uploads/2020/05/Ferrari-Logo.png" class="brand-logo-img original-color">
+        <span class="brand-name">Ferrari</span>
+    </a>
+
+    <a href="{{ path('app_catalog', {'brand': 'lamborghini'}) }}" class="brand-card">
+        <img src="https://logos-world.net/wp-content/uploads/2021/03/Lamborghini-Logo.png" class="brand-logo-img original-color">
+        <span class="brand-name">Lamborghini</span>
+    </a>
+
+    <a href="{{ path('app_catalog', {'brand': 'mercedes'}) }}" class="brand-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Mercedes-Logo.svg/1024px-Mercedes-Logo.svg.png" class="brand-logo-img">
+        <span class="brand-name">Mercedes AMG</span>
+    </a>
+
+    <a href="{{ path('app_catalog', {'brand': 'bmw'}) }}" class="brand-card">
+        <img src="https://logos-world.net/wp-content/uploads/2020/04/BMW-Logo.png" class="brand-logo-img original-color">
+        <span class="brand-name">BMW M</span>
+    </a>
+
+    <a href="{{ path('app_catalog', {'brand': 'audi'}) }}" class="brand-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Audi-Logo_2016.svg/2560px-Audi-Logo_2016.svg.png" class="brand-logo-img" style="height: 50px;">
+        <span class="brand-name">Audi RS</span>
+    </a>
+
+    <a href="{{ path('app_catalog', {'brand': 'bugatti'}) }}" class="brand-card">
+        <img src="https://logos-world.net/wp-content/uploads/2021/03/Bugatti-Logo.png" class="brand-logo-img original-color">
+        <span class="brand-name">Bugatti</span>
+    </a>
+
+    <a href="{{ path('app_catalog', {'brand': 'astonmartin'}) }}" class="brand-card">
+        <img src="https://logos-world.net/wp-content/uploads/2021/03/Aston-Martin-Logo.png" class="brand-logo-img original-color" style="filter: brightness(0) invert(1) !important;">
+        <span class="brand-name">Aston Martin</span>
+    </a>
+
+    <a href="{{ path('app_catalog', {'brand': 'maserati'}) }}" class="brand-card">
+        <img src="https://logos-world.net/wp-content/uploads/2021/04/Maserati-Logo.png" class="brand-logo-img original-color" style="filter: brightness(0) invert(1) !important;">
+        <span class="brand-name">Maserati</span>
+    </a>
+
+    <a href="{{ path('app_catalog', {'brand': 'koenigsegg'}) }}" class="brand-card">
+        <img src="https://www.carlogos.org/logo/Koenigsegg-logo.png" class="brand-logo-img original-color">
+        <span class="brand-name">Koenigsegg</span>
+    </a>
+
+</div>
+
+{% endblock %}
